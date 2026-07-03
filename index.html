@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sameer OS v3.0 - A premium, interactive terminal portfolio website inspired by modern developer workflows and cyberpunk UIs.">
+    <title>Sameer OS v3.0</title>
+    <!-- Preconnect to external fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-green">
+    <!-- Matrix Canvas Container -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- CRT Visual Effects Overlay -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Main OS Window Wrapper -->
+    <main class="os-container" role="main">
+        <!-- Glassmorphism OS Window Header Bar -->
+        <header class="window-header">
+            <div class="window-controls">
+                <span class="control-btn close-btn" title="Close"></span>
+                <span class="control-btn minimize-btn" title="Minimize"></span>
+                <span class="control-btn maximize-btn" id="fullscreenToggle" title="Toggle Fullscreen"></span>
+            </div>
+            <div class="window-title">sameer@iit:~ (Sameer OS v3.0)</div>
+            <div class="window-status">
+                <span id="audioToggle" class="status-icon dynamic-glow" title="Toggle Audio (Muted)">🔈</span>
+                <span id="liveClock" class="status-clock">00:00:00 AM</span>
+            </div>
+        </header>
+
+        <!-- Interactive Terminal Body Area -->
+        <div class="terminal-body" id="terminalBody">
+            <!-- Boot Sequence Output Stream -->
+            <div id="bootSequence" class="boot-stream"></div>
+
+            <!-- Persistent Main Interactive Command Output Area -->
+            <div id="terminalOutput" class="output-stream"></div>
+
+            <!-- Active Interactive CLI Prompt Line -->
+            <div id="promptRow" class="prompt-line hidden">
+                <span class="prompt-label">sameer@iit:<span class="accent-dir">~</span>$</span>
+                <div class="input-container">
+                    <input type="text" id="terminalInput" autofocus autocomplete="off" spellcheck="false" aria-label="Terminal Command Input">
+                    <div id="suggestionBox" class="suggestion-preview" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- External Audio Context Utilities (Self-contained Oscillator Engines inside script.js) -->
+    <script src="script.js"></script>
+</body>
+</html>
